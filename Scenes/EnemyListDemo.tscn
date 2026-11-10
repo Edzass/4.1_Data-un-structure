@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://cn0725o8mmar"]
-
-[ext_resource type="Script" uid="uid://dvgxl6wel1yng" path="res://Scripts/EnemyListDemo.cs" id="1_cghb5"]
-
-[node name="EnemyListDemo" type="Node" unique_id=1281724788]
-script = ExtResource("1_cghb5")
