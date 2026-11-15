@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Data structure un AI"
-run/main_scene="res://Scenes/enemy_list_demo.tscn"
+run/main_scene="uid://ct1xid67xmc22"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 config/icon="res://icon.svg"
 
