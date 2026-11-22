@@ -1,12 +1,44 @@
-[gd_scene format=3 uid="uid://dc32efs7nt3nl"]
+[gd_scene format=3 uid="uid://dc32efsnt3nl"]
 
 [ext_resource type="PackedScene" uid="uid://dkudubo7w80sj" path="res://Scenes/Enemy.tscn" id="1_2gd4f"]
 [ext_resource type="PackedScene" uid="uid://duta6d2kk50w6" path="res://Scenes/Player.tscn" id="2_0g2wx"]
 
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_arena"]
+vertices = PackedVector2Array(20, 20, 1260, 20, 1260, 700, 20, 700)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(20, 20, 1260, 20, 1260, 700, 20, 700)])
+parsed_geometry_type = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(40, 260)
+
 [node name="Arena" type="Node2D" unique_id=848746443]
 
-[node name="Enemy" parent="." unique_id=104726728 instance=ExtResource("1_2gd4f")]
-position = Vector2(700, 360)
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=2107339976]
+navigation_polygon = SubResource("NavigationPolygon_arena")
+
+[node name="Wall1" type="StaticBody2D" parent="NavigationRegion2D" unique_id=408203050]
+position = Vector2(450, 260)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/Wall1" unique_id=1204463856]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Visual" type="Polygon2D" parent="NavigationRegion2D/Wall1" unique_id=1269893159]
+color = Color(0.5, 0.5, 0.5, 1)
+polygon = PackedVector2Array(-20, -130, 20, -130, 20, 130, -20, 130)
+
+[node name="Wall2" type="StaticBody2D" parent="NavigationRegion2D" unique_id=1656421635]
+position = Vector2(800, 460)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/Wall2" unique_id=1204463857]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Visual" type="Polygon2D" parent="NavigationRegion2D/Wall2" unique_id=1269893160]
+color = Color(0.5, 0.5, 0.5, 1)
+polygon = PackedVector2Array(-20, -130, 20, -130, 20, 130, -20, 130)
 
 [node name="Player" parent="." unique_id=1575317437 instance=ExtResource("2_0g2wx")]
 position = Vector2(200, 360)
+
+[node name="Enemy" parent="." unique_id=104726728 instance=ExtResource("1_2gd4f")]
+position = Vector2(700, 360)

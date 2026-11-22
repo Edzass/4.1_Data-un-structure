@@ -12,11 +12,13 @@ public enum EnemyState
 public partial class Enemy : CharacterBody2D
 {
 	public string EnemyName = "Pretinieks";
-	[Export] public float Speed = 140.0f;
+	[Export] public float Speed = 150.0f;
 	[Export] public int Hp = 30;
+	[Export] public bool UsePathfinding = true;
 
 	protected EnemyState state = EnemyState.Patrol;
 	protected Node2D player;
+	protected NavigationAgent2D navAgent;
 	private double stateTime = 0.0;
 
 	public bool IsAlive => state != EnemyState.Dead;
@@ -24,6 +26,7 @@ public partial class Enemy : CharacterBody2D
 	public override void _Ready()
 	{
 		player = GetParent()?.GetNodeOrNull<Node2D>("Player");
+		navAgent = GetNodeOrNull<NavigationAgent2D>("NavigationAgent2D");
 		GD.Print("Sākuma stāvoklis: ", state);
 	}
 
@@ -34,6 +37,25 @@ public partial class Enemy : CharacterBody2D
 		GD.Print("Stāvokļa maiņa: ", state, " -> ", newState);
 		state = newState;
 		stateTime = 0.0;
+	}
+
+	protected void ChasePlayer()
+	{
+		Vector2 direction;
+
+		if (UsePathfinding && navAgent != null)
+		{
+			navAgent.TargetPosition = player.GlobalPosition;
+			Vector2 nextPosition = navAgent.GetNextPathPosition();
+			direction = (nextPosition - GlobalPosition).Normalized();
+		}
+		else
+		{
+			direction = (player.GlobalPosition - GlobalPosition).Normalized();
+		}
+
+		Velocity = direction * Speed;
+		MoveAndSlide();
 	}
 
 	public void TakeDamage(int amount)
@@ -66,16 +88,13 @@ public partial class Enemy : CharacterBody2D
 			case EnemyState.Idle:
 			case EnemyState.Patrol:
 				Velocity = Vector2.Zero;
-				if (dist < 300.0f) ChangeState(EnemyState.Chase);
+				if (dist < 600.0f) ChangeState(EnemyState.Chase);
 				break;
 
 			case EnemyState.Chase:
-				Vector2 dir = (player.GlobalPosition - GlobalPosition).Normalized();
-				Velocity = dir * Speed;
-				MoveAndSlide();
-
+				ChasePlayer();
 				if (dist < 60.0f) ChangeState(EnemyState.Attack);
-				else if (dist > 400.0f) ChangeState(EnemyState.Patrol);
+				else if (dist > 700.0f) ChangeState(EnemyState.Patrol);
 				break;
 
 			case EnemyState.Attack:
