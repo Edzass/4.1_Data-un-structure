@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dc32efs7nt3nl"]
+
+[ext_resource type="PackedScene" uid="uid://dkudubo7w80sj" path="res://Scenes/Enemy.tscn" id="1_2gd4f"]
+[ext_resource type="PackedScene" uid="uid://duta6d2kk50w6" path="res://Scenes/Player.tscn" id="2_0g2wx"]
+[ext_resource type="Script" uid="uid://c72omro27aywq" path="res://Scripts/Player.cs" id="3_pyk7t"]
+
+[node name="Arena" type="Node2D" unique_id=848746443]
+
+[node name="Enemy" parent="." unique_id=104726728 instance=ExtResource("1_2gd4f")]
+position = Vector2(700, 360)
+
+[node name="Player_tscn" parent="." unique_id=1575317437 instance=ExtResource("2_0g2wx")]
+position = Vector2(200, 360)
+script = ExtResource("3_pyk7t")

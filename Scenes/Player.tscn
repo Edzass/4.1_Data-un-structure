@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://duta6d2kk50w6"]
+
+[ext_resource type="Script" uid="uid://c72omro27aywq" path="res://Scripts/Player.cs" id="1_rpqav"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uk3te"]
+
+[node name="Player" type="CharacterBody2D" unique_id=1575317437]
+motion_mode = 1
+script = ExtResource("1_rpqav")
+
+[node name="Player" type="CollisionShape2D" parent="." unique_id=1549356051]
+scale = Vector2(28, 28)
+shape = SubResource("RectangleShape2D_uk3te")
+
+[node name="Visual" type="Polygon2D" parent="." unique_id=602463206]
+color = Color(0, 0, 1, 1)
+polygon = PackedVector2Array(-14, 14, 14, 14)
