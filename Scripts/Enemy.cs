@@ -5,7 +5,7 @@ public enum EnemyState
 	Idle,   // gaida
 	Patrol, // patrulē
 	Chase,  // dzenas pakaļ
-	Attack, // uzbrūk
+	Attack, // uzbrūk	
 	Dead    // gala stāvoklis
 }
 
@@ -17,6 +17,7 @@ public partial class Enemy : CharacterBody2D
 
 	protected EnemyState state = EnemyState.Patrol;
 	protected Node2D player;
+	private double stateTime = 0.0;
 
 	public bool IsAlive => state != EnemyState.Dead;
 
@@ -29,8 +30,10 @@ public partial class Enemy : CharacterBody2D
 	protected void ChangeState(EnemyState newState)
 	{
 		if (state == EnemyState.Dead || state == newState) return;
+		if (newState != EnemyState.Dead && stateTime < 0.3) return;
 		GD.Print("Stāvokļa maiņa: ", state, " -> ", newState);
 		state = newState;
+		stateTime = 0.0;
 	}
 
 	public void TakeDamage(int amount)
@@ -49,6 +52,8 @@ public partial class Enemy : CharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
+		stateTime += delta;
+
 		if (Input.IsKeyPressed(Key.K))
 			TakeDamage(30);
 
