@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dfk2rxgttprhm"]
+
+[ext_resource type="Script" uid="uid://cpf2liakwqjhc" path="res://Scripts/Bullet.cs" id="1_vlxeq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uk3te"]
+radius = 6.0
+
+[node name="Bullet" type="Area2D" unique_id=532347370]
+script = ExtResource("1_vlxeq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=284463030]
+shape = SubResource("CircleShape2D_uk3te")
+
+[node name="Visual" type="Polygon2D" parent="." unique_id=2101705592]
+color = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-6, -3, 6, -3, 6, 3, -6, 3)
