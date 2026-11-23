@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://dc32efs7nt3nl"]
 
-[ext_resource type="PackedScene" uid="uid://dkudubo7w80sj" path="res://Scenes/Enemy.tscn" id="1_2gd4f"]
 [ext_resource type="PackedScene" uid="uid://duta6d2kk50w6" path="res://Scenes/Player.tscn" id="2_0g2wx"]
+[ext_resource type="Script" uid="uid://c5g3ekvr2yl61" path="res://Scripts/WaveManager.cs" id="3_pyk7t"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_arena"]
-vertices = PackedVector2Array(20, 20, 1260, 20, 1260, 700, 20, 700)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+vertices = PackedVector2Array(830, 600, 1250, 690, 30, 690, 770, 600, 480, 400, 480, 120, 770, 320, 420, 400, 30, 30, 420, 120, 1250, 30, 830, 320)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 3), PackedInt32Array(4, 3, 2, 7), PackedInt32Array(7, 2, 8, 9), PackedInt32Array(9, 8, 10, 5), PackedInt32Array(6, 5, 10, 11), PackedInt32Array(11, 10, 1, 0)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(20, 20, 1260, 20, 1260, 700, 20, 700)])
 parsed_geometry_type = 1
 
@@ -40,5 +40,19 @@ polygon = PackedVector2Array(-20, -130, 20, -130, 20, 130, -20, 130)
 [node name="Player" parent="." unique_id=1575317437 instance=ExtResource("2_0g2wx")]
 position = Vector2(200, 360)
 
-[node name="Enemy" parent="." unique_id=104726728 instance=ExtResource("1_2gd4f")]
-position = Vector2(700, 360)
+[node name="WaveManager" type="Node" parent="." unique_id=829907787]
+script = ExtResource("3_pyk7t")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1861322362]
+
+[node name="StatusLabel" type="Label" parent="HUD" unique_id=410873889]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 56.0
+offset_bottom = 35.0
+
+[node name="MessageLabel" type="Label" parent="HUD" unique_id=1467462274]
+offset_left = 320.0
+offset_top = 80.0
+offset_right = 360.0
+offset_bottom = 103.0
