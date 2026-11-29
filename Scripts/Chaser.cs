@@ -12,6 +12,8 @@ public partial class Chaser : Enemy
 		AttackDamage = 10;
 		AttackInterval = 0.8f;
 		ScoreValue = 100;
-		BodyColor = new Color(0.92f, 0.24f, 0.24f); // Sarkans tuvcīņas vajātājs
+		BodyTexture = GD.Load<Texture2D>("res://images/skudra.png");
+		BodyVisualScale = 0.19f;
+		BodyModulate = new Color(1.65f, 1.65f, 1.65f);
 	}
 }

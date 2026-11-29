@@ -12,7 +12,8 @@ public partial class Shooter : Enemy
 		AttackDamage = 8;
 		AttackInterval = 1.2f;
 		ScoreValue = 150;
-		BodyColor = new Color(0.68f, 0.32f, 0.92f); // Violets distances šāvējs
+		BodyTexture = GD.Load<Texture2D>("res://images/gliemezis.png");
+		BodyVisualScale = 0.19f;
 	}
 
 	protected override void PerformAttack(double delta)

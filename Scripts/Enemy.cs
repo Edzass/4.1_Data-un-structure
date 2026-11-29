@@ -21,6 +21,9 @@ public partial class Enemy : CharacterBody2D
 	[Export] public float AttackInterval { get; set; } = 0.9f;
 	[Export] public int ScoreValue { get; set; } = 100;
 	[Export] public Color BodyColor { get; set; } = new Color(0.9f, 0.25f, 0.25f);
+	protected Texture2D BodyTexture { get; set; }
+	protected float BodyVisualScale { get; set; } = 1.0f;
+	protected Color BodyModulate { get; set; } = Colors.White;
 
 	public EnemyState CurrentState { get; private set; } = EnemyState.Idle;
 	public bool IsAlive => CurrentState != EnemyState.Dead && Hp > 0;
@@ -57,20 +60,43 @@ public partial class Enemy : CharacterBody2D
 			AddChild(col);
 		}
 
-		Polygon2D visual = GetNodeOrNull<Polygon2D>("Visual");
-		if (visual == null)
+		if (BodyTexture != null)
 		{
-			visual = new Polygon2D
+			Polygon2D oldPolygon = GetNodeOrNull<Polygon2D>("Visual");
+			if (oldPolygon != null)
 			{
-				Name = "Visual",
-				Polygon = new Vector2[]
-				{
-					new(-16, -16), new(16, -12), new(20, 0), new(16, 12), new(-16, 16)
-				}
-			};
-			AddChild(visual);
+				RemoveChild(oldPolygon);
+				oldPolygon.Free();
+			}
+
+			Sprite2D visual = GetNodeOrNull<Sprite2D>("Visual");
+			if (visual == null)
+			{
+				visual = new Sprite2D { Name = "Visual" };
+				AddChild(visual);
+			}
+			visual.Texture = BodyTexture;
+			visual.Scale = Vector2.One * BodyVisualScale;
+			visual.Rotation = Mathf.Pi / 2.0f;
+			visual.Modulate = BodyModulate;
 		}
-		visual.Color = BodyColor;
+		else
+		{
+			Polygon2D visual = GetNodeOrNull<Polygon2D>("Visual");
+			if (visual == null)
+			{
+				visual = new Polygon2D
+				{
+					Name = "Visual",
+					Polygon = new Vector2[]
+					{
+						new(-16, -16), new(16, -12), new(20, 0), new(16, 12), new(-16, 16)
+					}
+				};
+				AddChild(visual);
+			}
+			visual.Color = BodyColor;
+		}
 
 		if (GetNodeOrNull<NavigationAgent2D>("NavigationAgent2D") == null)
 		{

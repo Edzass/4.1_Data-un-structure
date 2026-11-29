@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://duta6d2kk50w6"]
 
 [ext_resource type="Script" uid="uid://c72omro27aywq" path="res://Scripts/Player.cs" id="1_rpqav"]
+[ext_resource type="Texture2D" uid="uid://cpcrbwixwym7v" path="res://images/marite.png" id="2_kyqiw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uk3te"]
 size = Vector2(28, 28)
@@ -12,7 +13,7 @@ script = ExtResource("1_rpqav")
 [node name="Player" type="CollisionShape2D" parent="." unique_id=1549356051]
 shape = SubResource("RectangleShape2D_uk3te")
 
-
-[node name="Visual" type="Polygon2D" parent="." unique_id=602463206]
-color = Color(0, 0, 1, 1)
-polygon = PackedVector2Array(-14, -14, 14, -14, 14, 14, -14, 14)
+[node name="Visual" type="Sprite2D" parent="." unique_id=602463206]
+rotation = 1.5707964
+scale = Vector2(0.205, 0.205)
+texture = ExtResource("2_kyqiw")

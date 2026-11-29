@@ -112,6 +112,11 @@ public partial class WaveManager : Node
 		WavePlan plan = waves[nextWaveIndex];
 		stats["wave"] = nextWaveIndex + 1;
 
+		if (stats["wave"] == 2 || stats["wave"] == 3)
+		{
+			SpawnMedkit(new Vector2(576, 320));
+		}
+
 		int spawnIndex = 0;
 		for (int i = 0; i < plan.ChaserCount; i++)
 		{
@@ -134,6 +139,42 @@ public partial class WaveManager : Node
 		GetParent().AddChild(enemy);
 		enemy.Setup(player, pos);
 		activeEnemies.Add(enemy);
+	}
+
+	private void SpawnMedkit(Vector2 pos)
+	{
+		Area2D medkit = new()
+		{
+			Name = "Medkit",
+			Position = pos
+		};
+
+		medkit.AddChild(new CollisionShape2D
+		{
+			Shape = new CircleShape2D { Radius = 18.0f }
+		});
+		medkit.AddChild(new Polygon2D
+		{
+			Polygon = new Vector2[]
+			{
+				new(-10, -5), new(-5, -5), new(-5, -10), new(5, -10),
+				new(5, -5), new(10, -5), new(10, 5), new(5, 5),
+				new(5, 10), new(-5, 10), new(-5, 5), new(-10, 5)
+			},
+			Color = Colors.Green
+		});
+
+		medkit.BodyEntered += body =>
+		{
+			if (body is Player p && p.IsAlive)
+			{
+				p.Heal(25);
+				UpdateHud();
+				medkit.QueueFree();
+			}
+		};
+
+		GetParent().AddChild(medkit);
 	}
 
 	private void UpdateHud()

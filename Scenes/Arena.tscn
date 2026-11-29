@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://dc32efs7nt3nl"]
 
+[ext_resource type="Texture2D" uid="uid://cv06tsimr53xg" path="res://images/ozols.png" id="1_pyk7t"]
 [ext_resource type="PackedScene" uid="uid://duta6d2kk50w6" path="res://Scenes/Player.tscn" id="2_0g2wx"]
 [ext_resource type="Script" uid="uid://c5g3ekvr2yl61" path="res://Scripts/WaveManager.cs" id="3_pyk7t"]
+[ext_resource type="Texture2D" uid="uid://dbc32p5xl1b2l" path="res://images/fons.jpg" id="4_fons"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_arena"]
 vertices = PackedVector2Array(830, 600, 1250, 690, 30, 690, 770, 600, 480, 400, 480, 120, 770, 320, 420, 400, 30, 30, 420, 120, 1250, 30, 830, 320)
@@ -14,6 +16,13 @@ size = Vector2(40, 260)
 
 [node name="Arena" type="Node2D" unique_id=848746443]
 
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+scale = Vector2(0.666667, 0.666667)
+texture = ExtResource("4_fons")
+modulate = Color(0.35, 0.35, 0.35, 1)
+z_index = -10
+
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=2107339976]
 navigation_polygon = SubResource("NavigationPolygon_arena")
 
@@ -23,9 +32,10 @@ position = Vector2(450, 260)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/Wall1" unique_id=1204463856]
 shape = SubResource("RectangleShape2D_wall")
 
-[node name="Visual" type="Polygon2D" parent="NavigationRegion2D/Wall1" unique_id=1269893159]
-color = Color(0.5, 0.5, 0.5, 1)
-polygon = PackedVector2Array(-20, -130, 20, -130, 20, 130, -20, 130)
+[node name="Visual" type="Sprite2D" parent="NavigationRegion2D/Wall1" unique_id=1269893159]
+rotation = 1.5707964
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("1_pyk7t")
 
 [node name="Wall2" type="StaticBody2D" parent="NavigationRegion2D" unique_id=1656421635]
 position = Vector2(800, 460)
@@ -33,9 +43,10 @@ position = Vector2(800, 460)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/Wall2" unique_id=1204463857]
 shape = SubResource("RectangleShape2D_wall")
 
-[node name="Visual" type="Polygon2D" parent="NavigationRegion2D/Wall2" unique_id=1269893160]
-color = Color(0.5, 0.5, 0.5, 1)
-polygon = PackedVector2Array(-20, -130, 20, -130, 20, 130, -20, 130)
+[node name="Visual" type="Sprite2D" parent="NavigationRegion2D/Wall2" unique_id=1269893160]
+rotation = 1.5707964
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("1_pyk7t")
 
 [node name="Player" parent="." unique_id=1575317437 instance=ExtResource("2_0g2wx")]
 position = Vector2(200, 360)
