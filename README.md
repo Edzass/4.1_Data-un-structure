@@ -15,7 +15,7 @@ Spēle ir veidota Godot vidē scenas aktuālais scēcas fails atrodas -  `Scenes
 
 `Chase` stāvoklī `NavigationAgent2D.GetNextPathPosition()` dod nākamo punktu aprēķinātajā navigācijas ceļā, tādēļ ienaidnieks var apiet sienas. Tieša kustība aprēķina virzienu taisni uz spēlētāju. Ja starpā ir siena, ienaidnieks var iestrēgt.
 
-`Chaser` un `Shooter` ir `Enemy` atvasinātās klases, tāpēc `WaveManager` var tās glabāt vienā `List<Enemy>` sarakstā un apstrādāt kopīgā ciklā. `Enemy` nodrošina kopīgo loģiku, savukārt katras klases parametri un pārrakstītā `PerformAttack()` metode nosaka atšķirīgo uzvedību.
+Abus ienaidnieku tipus `WaveManager` glabā vienā `List<Enemy>` sarakstā, jo abi manto no `Enemy` un tiem ir kopīgās īpašības un metodes, ko izmanto viļņu pārvaldnieks. Tos var apstrādāt vienā ciklā, neveicot tipu pārbaudes vai pārveidošanu. Uzbrukuma laikā darbojas attiecīgā tipa `PerformAttack()` realizācija: `Chaser` izmanto bāzes klases metodi, bet `Shooter` — pārrakstīto metodi.
 
 Spēles statistiku `WaveManager` glabā `Dictionary<string, int>` vārdnīcā: `"wave"` norāda pašreizējo vilni, `"score"` — punktu skaitu, bet `"defeated"` — uzveikto ienaidnieku skaitu. `activeEnemies` sarakstā atrodas `Chaser` un `Shooter` objekti (skudras un gliemeži). `defeatedBuffer` izmanto tāpēc, ka nedrīkst izņemt elementus no saraksta tā `foreach` laikā. Uzveiktos ienaidniekus vispirms ievieto buferī, bet pēc `activeEnemies` atsevišķā ciklā izņem no saraksta, pieskaita punktus un atbrīvo to mezglus.
 
